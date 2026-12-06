@@ -1,0 +1,22 @@
+{
+  "name": "api-pedidos",
+  "version": "1.0.0",
+  "description": "API REST de pedidos para la asignatura Tecnologías Cloud y DevOps (FS203)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
