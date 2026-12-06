@@ -30,7 +30,7 @@ test('POST /pedidos crea un pedido válido', async () => {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ cliente: 'Ana', producto: 'Pizza', cantidad: 2 }),
   });
-  assert.equal(respuesta.status, 200);
+  assert.equal(respuesta.status, 201);
   const pedido = await respuesta.json();
   assert.equal(pedido.cliente, 'Ana');
   assert.equal(pedido.cantidad, 2);
