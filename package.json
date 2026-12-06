@@ -1,6 +1,6 @@
 {
   "name": "api-pedidos",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "API REST de pedidos para la asignatura Tecnologías Cloud y DevOps (FS203)",
   "main": "src/index.js",
   "scripts": {
