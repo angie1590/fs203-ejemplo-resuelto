@@ -44,12 +44,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: curl --fail -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
-      - name: Verificar la aplicacion publicada
+      - uses: actions/checkout@v6
+      - name: Verificar la version publicada
         run: |
+          VERSION=$(node -p "require('./package.json').version")
           for intento in 1 2 3 4 5 6 7 8 9 10; do
-            if curl --fail --silent https://fs203-prueba-api-pedidos.onrender.com/salud; then
-              echo "Aplicacion disponible"; exit 0
+            if curl --fail --silent https://fs203-prueba-api-pedidos.onrender.com/salud | grep -q "\"version\":\"$VERSION\""; then
+              echo "Version $VERSION disponible"; exit 0
             fi
-            echo "Intento $intento: aun no responde"; sleep 30
+            echo "Intento $intento: aun no responde la version $VERSION"; sleep 30
           done
           exit 1
